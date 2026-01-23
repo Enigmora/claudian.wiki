@@ -32,23 +32,35 @@ Get your API key from [console.anthropic.com](https://console.anthropic.com). Th
 
 ---
 
-### Model
+### Execution Mode
 
 | Setting | Description |
 |---------|-------------|
-| **Name** | Model |
-| **Description** | Claude model to use for responses |
-| **Default** | Claude Sonnet 4 |
-| **Options** | Claude Sonnet 4, Claude Opus 4, Claude 3.5 Sonnet, Claude 3.5 Haiku |
+| **Name** | Execution Mode |
+| **Description** | How Claudian selects the optimal model for each task |
+| **Default** | Automatic |
+| **Options** | Automatic, Economic, Maximum Quality |
 
-**Model Comparison:**
+**Mode Comparison:**
 
-| Model | Best For | Speed | Cost |
-|-------|----------|-------|------|
-| Claude Sonnet 4 | General use, balanced performance | Fast | Medium |
-| Claude Opus 4 | Complex reasoning, long documents | Slower | Higher |
-| Claude 3.5 Sonnet | Previous generation, reliable | Fast | Medium |
-| Claude 3.5 Haiku | Quick tasks, simple queries | Fastest | Lower |
+| Mode | Description | Best For |
+|------|-------------|----------|
+| **Automatic** | Haiku analyzes each task and routes to the optimal model | Most users - balances cost and quality |
+| **Economic** | All tasks use Haiku | Budget-conscious users, simple tasks |
+| **Maximum Quality** | All tasks use Opus | Complex reasoning, critical work |
+
+**How Automatic Mode Works:**
+
+The Model Orchestrator uses Haiku (fast and cheap) to classify each task's complexity:
+
+| Complexity | Model Used | Example Tasks |
+|------------|------------|---------------|
+| Simple | Haiku 4.5 | List files, copy, move, delete, placeholder content |
+| Moderate | Sonnet 4 | Write content, summarize, translate, explain |
+| Complex | Sonnet 4 | Multi-file operations, batch processing, refactoring |
+| Deep | Opus 4 | Analysis, strategic planning, knowledge synthesis |
+
+This intelligent routing optimizes costs while ensuring quality where it matters.
 
 ---
 
@@ -237,6 +249,62 @@ When enabled, shows the current session's token usage in the chat footer. Click 
 
 ---
 
+## Context Management
+
+Settings for automatic conversation optimization to reduce token usage.
+
+### Automatic Context Management
+
+| Setting | Description |
+|---------|-------------|
+| **Name** | Automatic context management |
+| **Description** | Automatically summarize conversation history when it gets long |
+| **Default** | On |
+
+When enabled, Claudian automatically summarizes older messages when conversations become long. This reduces token usage while preserving important context, allowing for longer conversations without hitting token limits.
+
+**How it works:**
+- Monitors conversation length
+- When threshold is reached, older messages are summarized
+- Recent messages remain in full detail
+- Summary context is included in new requests
+
+---
+
+### Summarize After Messages
+
+| Setting | Description |
+|---------|-------------|
+| **Name** | Summarize after messages |
+| **Description** | Number of messages before triggering automatic summarization |
+| **Default** | 20 |
+| **Range** | 10 - 50 |
+
+Lower values summarize more frequently (more token savings, less context). Higher values keep more full messages before summarizing.
+
+---
+
+### Max Active Messages
+
+| Setting | Description |
+|---------|-------------|
+| **Name** | Max active messages |
+| **Description** | Maximum messages to keep in active context after summarization |
+| **Default** | 50 |
+| **Range** | 20 - 100 |
+
+After summarization, this many recent messages are kept in full detail. Older messages are compressed into a summary.
+
+**Token savings estimates:**
+
+| Conversation Length | Without Summarization | With Summarization | Savings |
+|---------------------|----------------------|-------------------|---------|
+| 30 messages | ~7,500 tokens | ~3,000 tokens | 60% |
+| 50 messages | ~12,500 tokens | ~3,500 tokens | 72% |
+| 100 messages | ~25,000 tokens | ~4,000 tokens | 84% |
+
+---
+
 ## Settings File Location
 
 All settings are stored locally in your vault at:
@@ -252,15 +320,19 @@ This file contains your configuration including the API key. **Do not share this
 ## Recommended Configuration
 
 ### For General Use
-- Model: Claude Sonnet 4
+- Execution Mode: Automatic
 - Max tokens: 4096
 - Confirm destructive actions: On
 
 ### For Large Vaults (1000+ notes)
+- Execution Mode: Automatic
 - Notes in context: 200-300
 - Tags in context: 100
-- Consider using Claude Opus 4 for complex queries
 
-### For Quick Tasks
-- Model: Claude 3.5 Haiku
+### For Budget-Conscious Users
+- Execution Mode: Economic
 - Max tokens: 2048
+
+### For Critical Work
+- Execution Mode: Maximum Quality
+- Max tokens: 8192

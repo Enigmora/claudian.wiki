@@ -32,23 +32,35 @@ Obtén tu clave API en [console.anthropic.com](https://console.anthropic.com). L
 
 ---
 
-### Modelo
+### Modo de Ejecución
 
 | Ajuste | Descripción |
 |--------|-------------|
-| **Nombre** | Modelo |
-| **Descripción** | Modelo de Claude a usar para las respuestas |
-| **Por defecto** | Claude Sonnet 4 |
-| **Opciones** | Claude Sonnet 4, Claude Opus 4, Claude 3.5 Sonnet, Claude 3.5 Haiku |
+| **Nombre** | Modo de Ejecución |
+| **Descripción** | Cómo Claudian selecciona el modelo óptimo para cada tarea |
+| **Por defecto** | Automático |
+| **Opciones** | Automático, Económico, Máxima Calidad |
 
-**Comparación de Modelos:**
+**Comparación de Modos:**
 
-| Modelo | Mejor Para | Velocidad | Costo |
-|--------|------------|-----------|-------|
-| Claude Sonnet 4 | Uso general, rendimiento equilibrado | Rápido | Medio |
-| Claude Opus 4 | Razonamiento complejo, documentos largos | Más lento | Mayor |
-| Claude 3.5 Sonnet | Generación anterior, confiable | Rápido | Medio |
-| Claude 3.5 Haiku | Tareas rápidas, consultas simples | Más rápido | Menor |
+| Modo | Descripción | Mejor Para |
+|------|-------------|------------|
+| **Automático** | Haiku analiza cada tarea y la enruta al modelo óptimo | La mayoría de usuarios - equilibra costo y calidad |
+| **Económico** | Todas las tareas usan Haiku | Usuarios conscientes del presupuesto, tareas simples |
+| **Máxima Calidad** | Todas las tareas usan Opus | Razonamiento complejo, trabajo crítico |
+
+**Cómo Funciona el Modo Automático:**
+
+El Orquestador de Modelos usa Haiku (rápido y económico) para clasificar la complejidad de cada tarea:
+
+| Complejidad | Modelo Usado | Tareas de Ejemplo |
+|-------------|--------------|-------------------|
+| Simple | Haiku 4.5 | Listar archivos, copiar, mover, eliminar, contenido placeholder |
+| Moderada | Sonnet 4 | Escribir contenido, resumir, traducir, explicar |
+| Compleja | Sonnet 4 | Operaciones multi-archivo, procesamiento batch, refactorización |
+| Profunda | Opus 4 | Análisis, planificación estratégica, síntesis de conocimiento |
+
+Este enrutamiento inteligente optimiza costos mientras asegura calidad donde importa.
 
 ---
 
@@ -237,6 +249,62 @@ Cuando está activado, muestra el uso de tokens de la sesión actual en el pie d
 
 ---
 
+## Gestión de Contexto
+
+Ajustes para la optimización automática de conversaciones y reducción del uso de tokens.
+
+### Gestión Automática de Contexto
+
+| Ajuste | Descripción |
+|--------|-------------|
+| **Nombre** | Gestión automática de contexto |
+| **Descripción** | Resumir automáticamente el historial cuando las conversaciones se hacen largas |
+| **Por defecto** | Activado |
+
+Cuando está activado, Claudian resume automáticamente los mensajes antiguos cuando las conversaciones se hacen largas. Esto reduce el uso de tokens mientras preserva el contexto importante, permitiendo conversaciones más largas sin alcanzar los límites de tokens.
+
+**Cómo funciona:**
+- Monitorea la longitud de la conversación
+- Cuando se alcanza el umbral, los mensajes antiguos se resumen
+- Los mensajes recientes permanecen en detalle completo
+- El contexto del resumen se incluye en nuevas solicitudes
+
+---
+
+### Resumir Después de Mensajes
+
+| Ajuste | Descripción |
+|--------|-------------|
+| **Nombre** | Resumir después de mensajes |
+| **Descripción** | Número de mensajes antes de activar el resumen automático |
+| **Por defecto** | 20 |
+| **Rango** | 10 - 50 |
+
+Valores más bajos resumen con más frecuencia (más ahorro de tokens, menos contexto). Valores más altos mantienen más mensajes completos antes de resumir.
+
+---
+
+### Máximo de Mensajes Activos
+
+| Ajuste | Descripción |
+|--------|-------------|
+| **Nombre** | Máximo de mensajes activos |
+| **Descripción** | Máximo de mensajes a mantener en contexto activo después del resumen |
+| **Por defecto** | 50 |
+| **Rango** | 20 - 100 |
+
+Después del resumen, esta cantidad de mensajes recientes se mantienen en detalle completo. Los mensajes más antiguos se comprimen en un resumen.
+
+**Estimaciones de ahorro de tokens:**
+
+| Longitud de Conversación | Sin Resumen | Con Resumen | Ahorro |
+|--------------------------|-------------|-------------|--------|
+| 30 mensajes | ~7,500 tokens | ~3,000 tokens | 60% |
+| 50 mensajes | ~12,500 tokens | ~3,500 tokens | 72% |
+| 100 mensajes | ~25,000 tokens | ~4,000 tokens | 84% |
+
+---
+
 ## Ubicación del Archivo de Ajustes
 
 Todos los ajustes se almacenan localmente en tu bóveda en:
@@ -252,15 +320,19 @@ Este archivo contiene tu configuración incluyendo la clave API. **No compartas 
 ## Configuración Recomendada
 
 ### Para Uso General
-- Modelo: Claude Sonnet 4
+- Modo de Ejecución: Automático
 - Tokens máximos: 4096
 - Confirmar acciones destructivas: Activado
 
 ### Para Bóvedas Grandes (1000+ notas)
+- Modo de Ejecución: Automático
 - Notas en contexto: 200-300
 - Tags en contexto: 100
-- Considera usar Claude Opus 4 para consultas complejas
 
-### Para Tareas Rápidas
-- Modelo: Claude 3.5 Haiku
+### Para Usuarios Conscientes del Presupuesto
+- Modo de Ejecución: Económico
 - Tokens máximos: 2048
+
+### Para Trabajo Crítico
+- Modo de Ejecución: Máxima Calidad
+- Tokens máximos: 8192
