@@ -110,7 +110,7 @@ El Modo Agente permite a Claude ejecutar acciones en tu bóveda a través de len
 - "Copia mis notas a Archivo/"
 - "Elimina las notas vacías en Borradores/"
 
-Consulta [Modo Agente](Features-Agent-Mode.es) para más detalles.
+Consulta [Modo Agente](Features/Agent-Mode.es) para más detalles.
 
 ---
 
@@ -149,7 +149,7 @@ El procesamiento por lotes te permite analizar múltiples notas a la vez usando 
 - Identificar preguntas
 - Extraer acciones
 
-Consulta [Procesamiento por Lotes](Features-Batch-Processing.es) para más detalles.
+Consulta [Procesamiento por Lotes](Features/Batch-Processing.es) para más detalles.
 
 ---
 

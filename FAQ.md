@@ -110,7 +110,7 @@ Agent Mode allows Claude to execute actions on your vault through natural langua
 - "Copy my notes to Archive/"
 - "Delete empty notes in Drafts/"
 
-See [Agent Mode](Features-Agent-Mode) for details.
+See [Agent Mode](Features/Agent-Mode) for details.
 
 ---
 
@@ -149,7 +149,7 @@ Batch processing lets you analyze multiple notes at once using templates like:
 - Identify questions
 - Extract action items
 
-See [Batch Processing](Features-Batch-Processing) for details.
+See [Batch Processing](Features/Batch-Processing) for details.
 
 ---
 
