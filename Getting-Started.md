@@ -90,9 +90,9 @@ Once published to the Obsidian community plugins:
 Now that you're up and running:
 
 - [Configure](Configuration) additional settings like notes folder and context limits
-- Explore [Chat Interface](Features/Chat-Interface) features in detail
-- Try [Agent Mode](Features/Agent-Mode) for natural language vault management
-- Process multiple notes with [Batch Processing](Features/Batch-Processing)
+- Explore [Chat Interface](Features-Chat-Interface) features in detail
+- Try [Agent Mode](Features-Agent-Mode) for natural language vault management
+- Process multiple notes with [Batch Processing](Features-Batch-Processing)
 
 ---
 
