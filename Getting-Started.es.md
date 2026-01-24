@@ -90,9 +90,9 @@ Una vez publicado en los plugins de la comunidad de Obsidian:
 Ahora que estás listo:
 
 - [Configura](Configuration.es) ajustes adicionales como la carpeta de notas y límites de contexto
-- Explora las funciones de la [Interfaz de Chat](Features-Chat-Interface.es) en detalle
-- Prueba el [Modo Agente](Features-Agent-Mode.es) para gestionar tu bóveda con lenguaje natural
-- Procesa múltiples notas con [Procesamiento por Lotes](Features-Batch-Processing.es)
+- Explora las funciones de la [Interfaz de Chat](Features/Chat-Interface.es) en detalle
+- Prueba el [Modo Agente](Features/Agent-Mode.es) para gestionar tu bóveda con lenguaje natural
+- Procesa múltiples notas con [Procesamiento por Lotes](Features/Batch-Processing.es)
 
 ---
 
